@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Lengkap & Timeline Alur Perizinan Usaha OSS RBA di Indonesia (Update 2026)</title>
+  <meta name="description" content="Checklist interaktif syarat dokumen pendirian PT, CV, PT PMA, serta timeline pengurusan akta notaris, SK Kemenkumham, NPWP Coretax, PKKPR, hingga NIB OSS RBA." />
+  <meta name="robots" content="index, follow" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .prose-legal h2 { font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-top: 2.25rem; margin-bottom: 0.85rem; line-height: 1.3; }
+    .prose-legal h3 { font-size: 1.15rem; font-weight: 600; color: #1e293b; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    .prose-legal p { color: #334155; line-height: 1.8; margin-bottom: 1rem; font-size: 1rem; }
+    .prose-legal ul, .prose-legal ol { color: #334155; line-height: 1.75; margin-bottom: 1.25rem; padding-left: 1.5rem; }
+    .prose-legal ul { list-style-type: disc; }
+    .prose-legal ol { list-style-type: decimal; }
+    .prose-legal li { margin-bottom: 0.45rem; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 md:py-12">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wide uppercase mb-4">
+        Panduan Regulasi & Perizinan Berusaha
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+        Checklist &amp; Timeline Alur Perizinan Usaha di Indonesia (Akta Notaris hingga NIB OSS RBA)
+      </h1>
+      <p class="mt-3 text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed">
+        Simulasikan estimasi hari kerja, periksa kelengkapan berkas legalitas pendirian badan usaha, dan pahami alur sistem perizinan berbasis risiko terbaru sesuai PP No. 5 Tahun 2021.
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- Interactive Tool Card -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-slate-100/80 border-b border-slate-200 px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Simulator Timeline &amp; Checklist Dokumen Legalitas</h2>
+          <p class="text-xs text-slate-500">Pilih bentuk badan usaha untuk melihat estimasi waktu dan daftar persyaratan wajib.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="entityButtons">
+          <button type="button" data-type="pt-biasa" class="entity-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white shadow-sm transition">PT Biasa (Lokal)</button>
+          <button type="button" data-type="pt-perorangan" class="entity-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">PT Perorangan</button>
+          <button type="button" data-type="cv" class="entity-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">CV</button>
+          <button type="button" data-type="pt-pma" class="entity-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">PT PMA (Asing)</button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-6">
+        <!-- Ringkasan KPI -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="kpiSummary">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-xs font-medium text-slate-500 uppercase">Estimasi Total Waktu</span>
+            <p class="text-xl font-bold text-slate-900 mt-1" id="kpiDays">5 – 10 Hari Kerja</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-xs font-medium text-slate-500 uppercase">Syarat Pendiri &amp; Modal</span>
+            <p class="text-sm font-semibold text-slate-800 mt-1" id="kpiCapital">Min. 2 WNI • Modal Dasar Bebas (Disetor min. 25%)</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+            <span class="text-xs font-medium text-amber-800 uppercase">Kesiapan Berkas Anda</span>
+            <div class="flex items-center justify-between mt-1">
+              <p class="text-xl font-bold text-amber-900" id="progressText">0%</p>
+              <button type="button" id="resetChecklist" class="text-xs text-amber-800 underline hover:text-amber-950">Reset</button>
+            </div>
+            <div class="w-full bg-amber-200/70 h-2 rounded-full mt-2 overflow-hidden">
+              <div id="progressBar" class="bg-amber-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Timeline + Checklist -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+          <!-- Kolom Kiri: Timeline Tahapan -->
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-3">Tahapan &amp; Output Dokumen Resmi</h3>
+            <div id="timelineContainer" class="space-y-3"></div>
+          </div>
+
+          <!-- Kolom Kanan: Interactive Checklist -->
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-3">Checklist Persiapan Dokumen Pemohon</h3>
+            <div id="checklistContainer" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- CTA Box -->
+        <div class="mt-4 p-4 sm:p-5 rounded-xl bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="font-semibold text-sm sm:text-base">Ingin menghitung rincian biaya notaris, pajak, atau kebutuhan legal lainnya?</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Gunakan perangkat simulasi hukum terpadu untuk merencanakan anggaran legalitas bisnis Anda.</p>
+          </div>
+          <a href="https://jashalegal.com/tools" target="_blank" rel="dofollow" class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm whitespace-nowrap transition">
+            kalkulator hukum dan perizinan usaha Indonesia &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thick Content Editorial Section (100% Static HTML for Crawlers) -->
+    <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10 prose-legal">
+      <h2>Memahami Sistem Perizinan Berusaha Berbasis Risiko (OSS RBA) di Indonesia</h2>
+      <p>
+        Sejak berlakunya Undang-Undang Cipta Kerja (UU No. 6 Tahun 2023) beserta peraturan pelaksananya dalam Peraturan Pemerintah No. 5 Tahun 2021 tentang Penyelenggaraan Perizinan Berusaha Berbasis Risiko, seluruh alur legalitas bisnis di Indonesia mengalami perubahan mendasar. Pelaku usaha tidak lagi mengurus Surat Izin Usaha Perdagangan (SIUP) maupun Tanda Daftar Perusahaan (TDP) secara terpisah di dinas daerah, melainkan terintegrasi melalui satu pintu digital bernama <strong>Online Single Submission Risk-Based Approach (OSS RBA)</strong>.
+      </p>
+      <p>
+        Bagi pemilik bisnis, startup, maupun investor yang ingin mengeksekusi pendirian badan usaha secara terstruktur tanpa hambatan birokrasi, <a href="https://jashalegal.com/" target="_blank" rel="dofollow" class="text-blue-700 font-semibold underline hover:text-blue-900">Jasha Legal</a> hadir sebagai platform transaksi layanan hukum <em>all-in-one</em> di Indonesia yang menghubungkan pelaku usaha langsung dengan notaris, PPAT, konsultan pajak, konsultan HKI, hingga pengacara korporasi dalam satu ekosistem terpadu.
+      </p>
+
+      <h2>4 Klasifikasi Tingkat Risiko KBLI dan Implikasi Izin Usahanya</h2>
+      <p>
+        Dalam sistem OSS RBA, jenis perizinan yang wajib dikantongi oleh sebuah perusahaan tidak lagi disamaratakan berdasarkan besarnya modal, melainkan ditentukan oleh <strong>tingkat risiko kegiatan usaha</strong> berdasarkan kode Klasifikasi Baku Lapangan Usaha Indonesia (KBLI) 5 digit yang tercantum dalam maksud dan tujuan Akta Pendirian:
+      </p>
+      <ol>
+        <li><strong>Kegiatan Usaha Risiko Rendah:</strong> Pelaku usaha cukup memiliki <strong>Nomor Induk Berusaha (NIB)</strong> yang terbit secara otomatis setelah pengisian data di portal OSS. NIB tersebut sekaligus berlaku sebagai legalitas tunggal untuk memulai kegiatan operasional dan komersial.</li>
+        <li><strong>Kegiatan Usaha Risiko Menengah Rendah:</strong> Selain NIB, perusahaan wajib memiliki <strong>Sertifikat Standar</strong> berupa pernyataan mandiri (<em>self-declaration</em>) kesanggupan memenuhi standar pelaksanaan kegiatan usaha yang langsung terbit otomatis melalui sistem.</li>
+        <li><strong>Kegiatan Usaha Risiko Menengah Tinggi:</strong> Perusahaan mendapatkan NIB dan Sertifikat Standar yang berstatus <em>belum terverifikasi</em>. Pelaku usaha boleh melakukan persiapan usaha (seperti pengadaan peralatan dan rekrutmen), namun wajib melewati verifikasi lapangan oleh kementerian teknis atau pemerintah daerah sebelum beroperasi secara komersial penuh.</li>
+        <li><strong>Kegiatan Usaha Risiko Tinggi:</strong> Memerlukan NIB sekaligus <strong>Izin Teknis</strong> khusus yang disetujui oleh instansi berwenang (misalnya sektor pertambangan, farmasi, rumah sakit, atau industri strategis tertentu) setelah memenuhi seluruh persyaratan standar keamanan, kesehatan, dan lingkungan hidup.</li>
+      </ol>
+
+      <h2>Tahapan Krusial Pendirian PT dari Akta Notaris hingga Aktivasi NIB</h2>
+      <p>
+        Meskipun penerbitan NIB dilakukan secara daring, validitas hukum sebuah Perseroan Terbatas (PT) tetap bertumpu pada keabsahan dokumen korporasi di tahap awal. Kesalahan penulisan kode KBLI atau ketidaksesuaian zonasi lokasi usaha pada tahap ini dapat menyebabkan akun OSS terkunci saat pengajuan izin lanjutan maupun pengukuhan Pengusaha Kena Pajak (PKP).
+      </p>
+
+      <h3>1. Pengecekan dan Pemesanan Nama Perseroan (PP No. 43 Tahun 2011)</h3>
+      <p>
+        Untuk PT Penanaman Modal Dalam Negeri (PMDN) yang seluruh sahamnya dimiliki Warga Negara Indonesia, nama perusahaan wajib terdiri dari minimal <strong>tiga suku kata dalam Bahasa Indonesia</strong> yang menyerap kaidah KBBI, tidak menyerupai nama lembaga negara, dan belum digunakan oleh perseroan lain dalam database Sistem Administrasi Badan Hukum (SABH) Direktorat Jenderal Administrasi Hukum Umum (AHU) Kemenkumham. Setelah disetujui, reservasi nama berlaku selama 60 hari kalender untuk dilanjutkan ke penandatanganan akta.
+      </p>
+
+      <h3>2. Pembuatan Akta Pendirian dan Pengesahan Badan Hukum Kemenkumham</h3>
+      <p>
+        Para pendiri (minimal dua orang atau badan hukum untuk PT Biasa) menandatangani Akta Pendirian di hadapan Notaris. Akta ini memuat Anggaran Dasar perusahaan, susunan Direksi dan Dewan Komisaris, besaran Modal Dasar, Modal Ditempatkan, serta Modal Disetor yang wajib disetorkan minimal 25% dari modal ditempatkan dengan bukti penyetoran yang sah. Notaris kemudian mendaftarkan akta tersebut secara elektronik hingga terbit <strong>Surat Keputusan (SK) Pengesahan Badan Hukum</strong> dari Menteri Hukum dan HAM. Pada titik inilah PT resmi lahir sebagai subjek hukum mandiri yang memisahkan harta kekayaan pribadi pemegang saham dari kewajiban perusahaan.
+      </p>
+
+      <h3>3. Registrasi NPWP Badan dan Integrasi Sistem Perpajakan Coretax</h3>
+      <p>
+        Pasca terbitnya SK Kemenkumham, sistem AHU terintegrasi secara otomatis menerbitkan Nomor Pokok Wajib Pajak (NPWP) Badan Usaha. Direksi wajib memastikan aktivasi akun perpajakan perusahaan berjalan lancar agar kewajiban pemotongan PPh Pasal 21, PPh Pasal 23, PPh Final UMKM 0,5% (berdasarkan PP No. 55 Tahun 2022 bagi omzet di bawah Rp 4,8 miliar per tahun), maupun pengajuan PKP tidak terhambat kendala administrasi.
+      </p>
+
+      <h3>4. Persetujuan Kesesuaian Kegiatan Pemanfaatan Ruang (PKKPR) &amp; Penerbitan NIB</h3>
+      <p>
+        Sebelum NIB terbit di portal OSS RBA, sistem akan memvalidasi kesesuaian alamat domisili usaha dengan Rencana Detail Tata Ruang (RDTR) kabupaten/kota setempat melalui mekanisme <strong>PKKPR</strong>. Apabila lokasi berada di gedung perkantoran, kawasan industri, atau ruko komersial yang sudah memiliki RDTR terintegrasi, Konfirmasi KKPR terbit secara otomatis. Sebaliknya, jika lokasi berada di area yang belum memiliki RDTR digital atau memerlukan pertimbangan teknis pertanahan, proses verifikasi PKKPR membutuhkan peninjauan dari Kementerian ATR/BPN maupun dinas tata ruang daerah.
+      </p>
+
+      <h2>Tabel Perbandingan Struktur Badan Usaha di Indonesia</h2>
+      <div class="overflow-x-auto my-6 border border-slate-200 rounded-xl">
+        <table class="min-w-full text-left text-sm">
+          <thead class="bg-slate-900 text-white">
+            <tr>
+              <th class="px-4 py-3 font-semibold">Parameter Hukum</th>
+              <th class="px-4 py-3 font-semibold">PT Perorangan</th>
+              <th class="px-4 py-3 font-semibold">PT Biasa (PMDN)</th>
+              <th class="px-4 py-3 font-semibold">CV (Persekutuan Komanditer)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td class="px-4 py-3 font-semibold text-slate-900">Status Badan Hukum</td>
+              <td class="px-4 py-3">Badan Hukum (Pemisahan Harta)</td>
+              <td class="px-4 py-3">Badan Hukum (Pemisahan Harta)</td>
+              <td class="px-4 py-3">Bukan Badan Hukum (Sekutu Aktif bertanggung jawab penuh)</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="px-4 py-3 font-semibold text-slate-900">Jumlah Pendiri</td>
+              <td class="px-4 py-3">1 Orang WNI (Usia min. 17 tahun)</td>
+              <td class="px-4 py-3">Minimal 2 Orang / Badan Hukum</td>
+              <td class="px-4 py-3">Minimal 2 WNI (Sekutu Aktif &amp; Sekutu Pasif)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-slate-900">Akta Notaris</td>
+              <td class="px-4 py-3">Tidak Wajib (Cukup Pernyataan Pendirian)</td>
+              <td class="px-4 py-3">Wajib Akta Autentik Notaris</td>
+              <td class="px-4 py-3">Wajib Akta Autentik Notaris</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="px-4 py-3 font-semibold text-slate-900">Batasan Skala Modal</td>
+              <td class="px-4 py-3">Maksimal Rp 5 Miliar (Kriteria UMK)</td>
+              <td class="px-4 py-3">Tidak Dibatasi (UMK hingga Usaha Besar)</td>
+              <td class="px-4 py-3">Tidak Dibatasi (Namun tidak bisa masuk modal asing)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-slate-900">Keterlibatan Investor / VC</td>
+              <td class="px-4 py-3">Tidak Bisa (Harus ubah status ke PT Biasa)</td>
+              <td class="px-4 py-3">Sangat Ideal (Skema penerbitan saham baru)</td>
+              <td class="px-4 py-3">Terbatas (Tidak berbasis kepemilikan saham)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Fungsi Ganda NIB dan Kewajiban Pasca-Terbitnya Izin Usaha</h2>
+      <p>
+        Banyak pelaku usaha mengira bahwa setelah NIB tercetak dari portal OSS, seluruh kewajiban legalitas perusahaan telah selesai. Faktanya, NIB saat ini berfungsi sekaligus sebagai <strong>Tanda Daftar Perusahaan (TDP)</strong>, <strong>Angka Pengenal Importir (API-U untuk importir umum atau API-P untuk importir produsen)</strong>, hak akses kepabeanan, serta bukti pendaftaran kepesertaan BPJS Kesehatan dan BPJS Ketenagakerjaan bagi badan usaha.
+      </p>
+      <p>
+        Selain itu, setiap perusahaan yang memiliki modal usaha di atas Rp 1 miliar (kategori Usaha Kecil, Menengah, dan Besar) wajib menyampaikan <strong>Laporan Kegiatan Penanaman Modal (LKPM)</strong> secara berkala melalui sistem OSS—yakni setiap semester bagi Usaha Kecil dan setiap triwulan bagi Usaha Menengah serta Usaha Besar. Kepatuhan pelaporan LKPM menjaga agar NIB perusahaan tetap aktif dan terhindar dari sanksi administratif berupa pembekuan sementara hingga pencabutan perizinan berusaha oleh Kementerian Investasi/BKPM.
+      </p>
+    </article>
+
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p>&copy; 2026 Panduan Perizinan Usaha &amp; Regulasi Korporasi Indonesia.</p>
+      <div class="flex items-center gap-4">
+        <a href="https://jashalegal.com/" target="_blank" rel="dofollow" class="text-slate-300 hover:text-white underline">Jasha Legal</a>
+        <span>&bull;</span>
+        <a href="https://jashalegal.com/tools" target="_blank" rel="dofollow" class="text-slate-300 hover:text-white underline">Kalkulator Hukum Indonesia</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const entityData = {
+      'pt-biasa': {
+        days: '5 – 10 Hari Kerja',
+        capital: 'Min. 2 Pendiri WNI • Modal Dasar Bebas (Disetor min. 25%)',
+        timeline: [
+          { step: 'Hari 1–2: Pemesanan Nama & Penandatanganan Akta', desc: 'Verifikasi 3 suku kata nama PT di AHU Kemenkumham dan penandatanganan Akta Pendirian di hadapan Notaris.' },
+          { step: 'Hari 3–4: Terbit SK Kemenkumham & NPWP Badan', desc: 'Pengesahan status badan hukum oleh Menteri Hukum dan HAM serta integrasi otomatis NPWP Badan.' },
+          { step: 'Hari 5–7: Validasi PKKPR Tata Ruang & NIB OSS', desc: 'Pendaftaran akun OSS RBA, pemilihan KBLI 5 digit, verifikasi zonasi PKKPR, dan penerbitan NIB.' },
+          { step: 'Hari 8–10: Sertifikat Standar & Pembukaan Rekening', desc: 'Pemenuhan Sertifikat Standar (jika Risiko Menengah) serta pembukaan rekening bank atas nama PT.' }
+        ],
+        checklist: [
+          'KTP & NPWP seluruh pendiri, Direksi, dan Dewan Komisaris (status NPWP aktif/valid)',
+          '3 opsi nama PT (minimal 3 suku kata Bahasa Indonesia sesuai PP 43/2011)',
+          'Rincian struktur kepemilikan saham (%) dan besaran Modal Dasar / Modal Disetor',
+          'Daftar kode KBLI 5 digit sesuai bidang usaha utama dan pendukung',
+          'Bukti kepemilikan tempat usaha (SHM/HGB) atau Perjanjian Sewa / Kontrak Virtual Office zona komersial',
+          'Nomor telepon dan email aktif resmi perusahaan untuk verifikasi akun AHU & OSS'
+        ]
+      },
+      'pt-perorangan': {
+        days: '1 – 3 Hari Kerja',
+        capital: '1 Pendiri WNI • Kriteria UMK (Modal Maksimal Rp 5 Miliar)',
+        timeline: [
+          { step: 'Hari 1: Pernyataan Pendirian Elektronik', desc: 'Pengisian formulir Pernyataan Pendirian secara daring di portal AHU tanpa perlu akta notaris.' },
+          { step: 'Hari 1–2: Sertifikat Pendaftaran & NPWP Badan', desc: 'Pembayaran PNBP Rp 50.000, penerbitan Sertifikat Pendirian PT Perorangan, dan NPWP perusahaan.' },
+          { step: 'Hari 2–3: Aktivasi NIB di Portal OSS RBA', desc: 'Input KBLI kategori UMK, penerbitan NIB otomatis, dan surat pernyataan mandiri pengelolaan lingkungan.' }
+        ],
+        checklist: [
+          'KTP & NPWP pribadi pendiri tunggal (WNI berusia minimal 17 tahun)',
+          'Nama PT Perorangan (3 suku kata Bahasa Indonesia)',
+          'Alamat domisili usaha lengkap hingga tingkat kelurahan dan kode pos',
+          'Kode KBLI 5 digit yang termasuk dalam klasifikasi Usaha Mikro dan Kecil (UMK)',
+          'Besaran modal usaha (maksimal Rp 5 miliar di luar tanah dan bangunan tempat usaha)'
+        ]
+      },
+      'cv': {
+        days: '4 – 8 Hari Kerja',
+        capital: 'Min. 2 WNI (Sekutu Aktif & Pasif) • Tanpa Batas Minimal Modal',
+        timeline: [
+          { step: 'Hari 1–2: Pemesanan Nama CV & Akta Notaris', desc: 'Pengecekan nama CV melalui SABU AHU dan pembuatan Akta Pendirian CV oleh Notaris.' },
+          { step: 'Hari 3–5: Surat Keterangan Terdaftar (SKT) Kemenkumham', desc: 'Pencatatan pendaftaran CV di sistem Kemenkumham dan penerbitan NPWP Badan CV.' },
+          { step: 'Hari 6–8: Pengurusan NIB & Izin Usaha OSS RBA', desc: 'Registrasi hak akses OSS menggunakan NIK Sekutu Aktif (Direktur) dan penerbitan NIB.' }
+        ],
+        checklist: [
+          'KTP & NPWP Sekutu Aktif (Pengurus/Direktur) dan Sekutu Pasif (Komanditer)',
+          'Pengajuan nama CV melalui sistem Administrasi Badan Usaha (SABU)',
+          'Kesepakatan pembagian keuntungan dan tanggung jawab dalam akta pendirian',
+          'Bukti penguasaan tempat usaha sesuai peruntukan zonasi daerah',
+          'Kode KBLI 5 digit yang tidak dikhususkan wajib berbentuk badan hukum PT'
+        ]
+      },
+      'pt-pma': {
+        days: '10 – 21 Hari Kerja',
+        capital: 'Min. 2 Pemegang Saham • Nilai Investasi > Rp 10 Miliar per KBLI',
+        timeline: [
+          { step: 'Hari 1–4: Verifikasi Struktur Pemegang Saham Asing', desc: 'Legalitas dokumen korporasi induk asing (apostille/legalisasi) dan penentuan bidang usaha DNI/BUPM.' },
+          { step: 'Hari 5–8: Akta Pendirian Notaris & SK Kemenkumham', desc: 'Penandatanganan akta (nama PT PMA boleh menggunakan Bahasa Inggris) dan pengesahan SK AHU.' },
+          { step: 'Hari 9–14: PKKPR Tata Ruang & NIB OSS RBA', desc: 'Pengajuan PKKPR wajib untuk lokasi usaha skala besar dan penerbitan NIB PT PMA.' },
+          { step: 'Hari 15–21: Sertifikat Standar / Izin & RPTKA', desc: 'Verifikasi pemenuhan komitmen investasi (> Rp 10 miliar) serta pengurusan izin tenaga kerja asing jika ada.' }
+        ],
+        checklist: [
+          'Paspor Direktur/Komisaris Asing atau Akta & Certificate of Incorporation perusahaan induk asing (Apostille)',
+          'Rencana nilai investasi lebih dari Rp 10 miliar di luar tanah dan bangunan per bidang usaha KBLI',
+          'Modal ditempatkan dan disetor minimal Rp 10 miliar (sesuai Peraturan BKPM No. 4 Tahun 2021)',
+          'Bukti sewa gedung perkantoran atau lahan industri komersial (Virtual Office umumnya dibatasi untuk PMA)',
+          'KTP & NPWP Direktur lokal (jika menunjuk pengurus berkewarganegaraan Indonesia)'
+        ]
+      }
+    };
+
+    let currentType = 'pt-biasa';
+
+    function renderEntity(type) {
+      currentType = type;
+      const data = entityData[type];
+      document.getElementById('kpiDays').textContent = data.days;
+      document.getElementById('kpiCapital').textContent = data.capital;
+
+      const timelineEl = document.getElementById('timelineContainer');
+      timelineEl.innerHTML = data.timeline.map((item, idx) => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <h4 class="font-bold text-slate-900 text-xs sm:text-sm">${item.step}</h4>
+          </div>
+          <p class="text-xs text-slate-600 mt-1.5 pl-7 leading-relaxed">${item.desc}</p>
+        </div>
+      `).join('');
+
+      const checklistEl = document.getElementById('checklistContainer');
+      checklistEl.innerHTML = data.checklist.map((item, idx) => `
+        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+          <input type="checkbox" class="doc-check mt-0.5 w-4 h-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900" data-idx="${idx}" />
+          <span class="text-xs sm:text-sm text-slate-700 leading-snug">${item}</span>
+        </label>
+      `).join('');
+
+      document.querySelectorAll('.doc-check').forEach(cb => {
+        cb.addEventListener('change', updateProgress);
+      });
+      updateProgress();
+
+      document.querySelectorAll('.entity-btn').forEach(btn => {
+        if (btn.dataset.type === type) {
+          btn.className = 'entity-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white shadow-sm transition';
+        } else {
+          btn.className = 'entity-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition';
+        }
+      });
+    }
+
+    function updateProgress() {
+      const checks = document.querySelectorAll('.doc-check');
+      const checked = document.querySelectorAll('.doc-check:checked');
+      const pct = checks.length ? Math.round((checked.length / checks.length) * 100) : 0;
+      document.getElementById('progressText').textContent = pct + '%';
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    document.querySelectorAll('.entity-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderEntity(btn.dataset.type));
+    });
+
+    document.getElementById('resetChecklist').addEventListener('click', () => {
+      document.querySelectorAll('.doc-check').forEach(cb => cb.checked = false);
+      updateProgress();
+    });
+
+    renderEntity('pt-biasa');
+  </script>
+</body>
+</html>
